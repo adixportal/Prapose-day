@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Darling ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#ff8fcf,#ff5f9e);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:18px;
+  animation:float 5s linear infinite;
+  opacity:.6;
+}
+@keyframes float{
+  to{transform:translateY(-120vh);opacity:0}
+}
+
+/* screens */
+.screen{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:20px;
+  padding:24px 16px 40px;
+}
+.screen.active{display:flex}
+
+/* text */
+h1,h2{
+  font-family:'Great Vibes',cursive;
+  animation:glow 2s ease-in-out infinite alternate;
+}
+@keyframes glow{
+  from{text-shadow:0 0 8px #fff}
+  to{text-shadow:0 0 16px #ffd1e8}
+}
+p{font-size:17px;max-width:360px;line-height:1.6}
+
+/* buttons */
+button{
+  padding:14px 38px;
+  border:none;
+  border-radius:40px;
+  background:white;
+  color:#ff2f7d;
+  font-size:16px;
+  font-weight:500;
+  cursor:pointer;
+  box-shadow:0 10px 25px rgba(255,255,255,.35);
+  transition:.3s;
+}
+button:hover{transform:scale(1.08)}
+
+/* gif */
+.gif{
+  width:240px;
+  filter:drop-shadow(0 15px 25px rgba(0,0,0,.3));
+}
+
+/* PHOTO CARD LIST */
+.photo-list{
+  display:flex;
+  flex-direction:column;
+  gap:32px;
+  margin-top:10px;
+  width:100%;
+  align-items:center;
+}
+
+.photo-card{
+  width:88vw;
+  max-width:360px;
+  background:rgba(255,255,255,.18);
+  border-radius:30px;
+  padding:14px;
+  box-shadow:0 18px 40px rgba(0,0,0,.25);
+  transition:.3s;
+  cursor:pointer;
+}
+
+.photo-card img{
+  width:100%;
+  height:240px;
+  object-fit:cover;
+  border-radius:22px;
+}
+
+.photo-card.selected{
+  transform:scale(1.04);
+  background:rgba(255,255,255,.28);
+  box-shadow:0 20px 45px rgba(0,0,0,.3);
+}
+
+/* gifts */
+.gifts{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px;
+  margin-top:10px;
+}
+.gift{
+  background:linear-gradient(135deg,#ffe0ec,#ffc1da);
+  color:#ff2f7d;
+  padding:18px;
+  border-radius:25px;
+  font-size:18px;
+  font-weight:500;
+  cursor:pointer;
+  box-shadow:0 12px 30px rgba(0,0,0,.2);
+  transition:.25s;
+}
+.gift:hover{
+  transform:scale(1.08);
+}
+
+/* NO button */
+#noBtn{
+  position:fixed;
+  font-size:14px;
+  padding:8px 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="screen active" id="p1">
+  <img class="gif" src="https://i.ibb.co/S4Gyy2V3/ezgif-66e4ecb3e01bb550.gif">
+  <h1>For You, Darling ❤️</h1>
+  <p>Mujhe tumse kuch dil se kehna hai 🥺</p>
+  <button onclick="next(1)">Next ➡️</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="screen" id="p2">
+  <h1>Our Memories ✨</h1>
+  <p>Darling, ek photo select karo 😌</p>
+
+  <div class="photo-list">
+    <div class="photo-card" onclick="selectCard(this)">
+      <img src="https://i.ibb.co/m5TyFjVN/011d8edfbb7d76f12904b8a7db76f330.jpg">
+    </div>
+    <div class="photo-card" onclick="selectCard(this)">
+      <img src="https://i.ibb.co/m546CD4V/1e393e438bd5a44c169bda106b8dd03a.jpg">
+    </div>
+    <div class="photo-card" onclick="selectCard(this)">
+      <img src="https://i.ibb.co/ZzbT1bGj/f6b0a5f9b6f440ce3173db13ab000b32.jpg">
+    </div>
+    <div class="photo-card" onclick="selectCard(this)">
+      <img src="https://i.ibb.co/27nHfvH9/aeec4441792cb587d901f2e5643f8d77.jpg">
+    </div>
+    <div class="photo-card" onclick="selectCard(this)">
+      <img src="https://i.ibb.co/Z6H5SpCB/35212c676c9d799d3f0f3876ee36090f.jpg">
+    </div>
+    <div class="photo-card" onclick="selectCard(this)">
+      <img src="https://i.ibb.co/Zzv9GRFN/e023fda38ac6575b39d20e763ea7a1b1.jpg">
+    </div>
+  </div>
+
+  <button id="photoBtn" disabled onclick="next(2)">Next ❤️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="screen" id="p3">
+  <h1>One Special Gift 🎁</h1>
+  <p>Sirf ek hi sahi raasta hai 😉</p>
+
+  <div class="gifts">
+    <div class="gift" onclick="wrong()">🍫 Chocolate</div>
+    <div class="gift" onclick="right()">💍 Ring</div>
+    <div class="gift" onclick="wrong()">🧸 Teddy</div>
+    <div class="gift" onclick="wrong()">🌹 Rose</div>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="screen" id="p4">
+  <img class="gif" src="https://i.ibb.co/tPCv9HxM/ezgif-6f35f083ef105aa9.gif">
+  <h1>Darling ❤️</h1>
+  <h2>Will you be mine forever?</h2>
+
+  <button onclick="showLetter()">Yes ❤️</button>
+  <button id="noBtn" onmouseover="moveNoFast()" ontouchstart="moveNoFast()">No 💔</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="screen" id="letter">
+  <h1>My Love Letter 💌</h1>
+  <p id="letterText"></p>
+  <h2 id="letterEnd" style="display:none;">I Love You, Darling ❤️</h2>
+</div>
+
+<script>
+function next(n){
+  document.getElementById("p"+n).classList.remove("active");
+  document.getElementById("p"+(n+1)).classList.add("active");
+}
+
+/* photo card select */
+function selectCard(card){
+  document.querySelectorAll(".photo-card").forEach(c=>c.classList.remove("selected"));
+  card.classList.add("selected");
+  document.getElementById("photoBtn").disabled=false;
+}
+
+function wrong(){ alert("Try again 😅") }
+function right(){ next(3) }
+
+/* runaway no button */
+function moveNoFast(){
+  const b=document.getElementById("noBtn");
+  b.style.left=Math.random()*(window.innerWidth-80)+"px";
+  b.style.top=Math.random()*(window.innerHeight-40)+"px";
+}
+
+/* typing love letter */
+const lines=[
+  "Dear Darling ❤️,",
+  "",
+  "Tum meri zindagi ka sabse khoobsurat hissa ho ❤️",
+  "Har yaad, har pal, tumhare saath special hai.",
+  "",
+  "Main wada karta hoon,",
+  "hamesha tumhare saath rahunga 💍",
+  "",
+  "— Yours Forever"
+];
+let l=0,c=0;
+
+function showLetter(){
+  document.getElementById("p4").classList.remove("active");
+  document.getElementById("letter").classList.add("active");
+  document.getElementById("letterText").innerHTML="";
+  document.getElementById("letterEnd").style.display="none";
+  l=0;c=0;
+  type();
+}
+function type(){
+  const box=document.getElementById("letterText");
+  if(l<lines.length){
+    if(c<lines[l].length){
+      box.innerHTML+=lines[l].charAt(c++);
+      setTimeout(type,40);
+    }else{
+      box.innerHTML+="<br>";
+      c=0;l++;
+      setTimeout(type,500);
+    }
+  }else{
+    document.getElementById("letterEnd").style.display="block";
+  }
+}
+
+/* hearts */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+},400);
+</script>
+
+</body>
+      </html>
